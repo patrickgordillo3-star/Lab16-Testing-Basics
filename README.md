@@ -1,67 +1,39 @@
-(Deprecated) TO-DO Notes - Code for 5.1-5.3 Testing Codelab
-============================================================================
+# Laboratorio 16: pruebas en Android
 
-> [!CAUTION]
-> This codelab is deprecated and it will be removed soon.
+Proyecto base oficial del codelab **Advanced Android in Kotlin 05.1: Testing Basics**, con los ejercicios de pruebas unitarias completados. La aplicación de ejemplo es **To-do Notes** y usa Fragments, ViewModel, LiveData, Room y vistas XML/Data Binding.
 
-Code for the Advanced Android Kotlin Testing Codelab 5.1-5.3
+> **Nota sobre el documento del laboratorio:** el título menciona pruebas en Jetpack Compose, pero el enlace proporcionado por el docente abre un codelab antiguo de pruebas básicas que no usa Jetpack Compose. Se siguió el contenido del enlace oficial, sin convertir ni reemplazar el proyecto. Conviene confirmar con el docente si esperaba además otro codelab de Compose.
 
-Introduction
-------------
+## Ejercicios implementados
 
-TO-DO Notes is an app where you to write down tasks to complete. The app displays them in a list.
-You can then mark them as completed or not, filter them and delete them.
+- Pruebas de `getActiveAndCompletedStats` para tareas activas, completadas, combinadas, lista vacía y resultado nulo.
+- Corrección del cálculo para que los casos vacío y nulo devuelvan 0 % sin dividir entre cero ni lanzar una excepción.
+- Pruebas de `TasksViewModel` para el evento de crear una tarea y la visibilidad de la acción de agregar cuando se muestran todas las tareas.
+- Utilidad `getOrAwaitValue` para observar LiveData con tiempo límite en pruebas JVM.
 
-![App main screen, screenshot](screenshot.png)
+## Requisitos de compilación
 
-This codelab has four branches, representing different code states:
+- JDK 11. El wrapper del proyecto es Gradle 7.0.2 y no funciona con el JDK 21 disponible por defecto en algunas instalaciones recientes de Android Studio.
+- Android SDK Platform 31 (compileSdk 31) y Android SDK Build-Tools.
+- Android Studio con soporte para proyectos Android/Gradle.
 
-* [starter_code](https://github.com/googlecodelabs/android-testing/tree/starter_code)
-* [end_codelab_1](https://github.com/googlecodelabs/android-testing/tree/end_codelab_1)
-* [end_codelab_2](https://github.com/googlecodelabs/android-testing/tree/end_codelab_2)
-* [end_codelab_3](https://github.com/googlecodelabs/android-testing/tree/end_codelab_3)
+En Android Studio, abre esta carpeta como proyecto y selecciona JDK 11 en **Settings → Build, Execution, Deployment → Build Tools → Gradle → Gradle JDK**. No guardes `local.properties` en Git; contiene la ruta local al SDK y ya está excluido por `.gitignore`.
 
-The codelabs in this series are:
-* [Testing Basics](https://codelabs.developers.google.com/codelabs/advanced-android-kotlin-training-testing-basics)
-* [Introduction to Test Doubles and Dependency Injection](https://codelabs.developers.google.com/codelabs/advanced-android-kotlin-training-testing-test-doubles)
-* [Survey of Testing Topics](https://codelabs.developers.google.com/codelabs/advanced-android-kotlin-training-testing-survey)
+## Ejecutar verificaciones
 
+Desde la raíz del proyecto:
 
-Pre-requisites
---------------
+```powershell
+./gradlew.bat :app:testDebugUnitTest
+./gradlew.bat :app:connectedDebugAndroidTest
+./gradlew.bat :app:assembleDebug
+```
 
-You should be familiar with:
+La prueba instrumentada requiere un emulador iniciado o un dispositivo Android conectado con depuración USB habilitada. Para esta entrega, las pruebas unitarias y la prueba instrumentada se ejecutaron correctamente; el detalle y la guía de evidencia están en [`docs/ENTREGA_LAB16.md`](docs/ENTREGA_LAB16.md).
 
-* The Kotlin programming language, including [Kotlin coroutines](https://developer.android.com/kotlin/coroutines) and their interaction with [Android Jetpack components](https://developer.android.com/topic/libraries/architecture/coroutines).
-* The following core Android Jetpack libraries: [ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel),
- [LiveData](https://developer.android.com/topic/libraries/architecture/livedata),
-  [Navigation Component](https://developer.android.com/guide/navigation) and 
-  [Data Binding](https://developer.android.com/topic/libraries/data-binding).
-* Application architecture, following the pattern from the [Guide to app architecture](https://developer.android.com/jetpack/docs/guide) and [Android Fundamentals codelabs](https://developer.android.com/courses/kotlin-android-fundamentals/toc).
+## Codelab y proyecto base
 
+- [Codelab oficial: Testing Basics](https://developer.android.com/codelabs/advanced-android-kotlin-training-testing-basics)
+- [Repositorio oficial del proyecto](https://github.com/google-developer-training/advanced-android-testing)
 
-Getting Started
----------------
-
-1. Download and run the app.
-2. Check out one of the codelabs mentioned above.
-
-License
--------
-
-Copyright 2019 Google, Inc.
-
-Licensed to the Apache Software Foundation (ASF) under one or more contributor
-license agreements.  See the NOTICE file distributed with this work for
-additional information regarding copyright ownership.  The ASF licenses this
-file to you under the Apache License, Version 2.0 (the "License"); you may not
-use this file except in compliance with the License.  You may obtain a copy of
-the License at
-
-  http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
-WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the
-License for the specific language governing permissions and limitations under
-the License.
+El codelab está marcado como obsoleto por Android Developers. El código de partida se conserva bajo la licencia Apache 2.0 incluida en este repositorio.
