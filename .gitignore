@@ -7,3 +7,13 @@ build
 .project
 .settings/	
 .classpath
+
+# Local secrets and signing material
+.env
+.env.*
+!.env.example
+secrets.properties
+google-services.json
+*.jks
+*.keystore
+
